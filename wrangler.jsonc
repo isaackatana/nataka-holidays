@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nataka-holidays",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Only these paths wake the Worker; everything else (JS, CSS, images) is served straight from the edge.
+    "run_worker_first": [
+      "/api/*",
+      "/",
+      "/holiday-homes",
+      "/experiences",
+      "/experiences/*",
+      "/about",
+      "/contact",
+      "/transport",
+      "/packages",
+      "/shop",
+      "/stays/*"
+    ]
+  },
+  // Daily at 05:00 UTC (08:00 Nairobi), same as the old Vercel cron.
+  "triggers": { "crons": ["0 5 * * *"] },
+  "observability": { "enabled": true },
+  // Public values only. Secrets (M-Pesa, Resend, CRON_SECRET...) are added in the dashboard, never here.
+  "vars": { "SITE_URL": "https://natakaholidays.co.ke" }
+}
