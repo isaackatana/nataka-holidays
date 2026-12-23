@@ -28,7 +28,7 @@ export function SEO({ title, description, image, path, type = 'website', noindex
   const url = path ? `${SITE_ORIGIN}${path}` : undefined
   // Pages without their own photo still get the site-wide image, as an
   // absolute URL (relative ones are ignored by link-preview crawlers).
-  const ogImage = image ?? `${SITE_ORIGIN}/og-default.jpg`
+  const ogImage = image ?? `${SITE_ORIGIN}/og-share.jpg`
 
   // index.html ships generic default tags for crawlers that don't run JS.
   // Helmet only adds its own tags beside them, leaving two of each (and

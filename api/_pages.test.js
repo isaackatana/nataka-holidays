@@ -19,7 +19,7 @@ describe('share-preview page metadata', () => {
 describe('renderHtml', () => {
   it('uses an absolute image URL and includes og:url', () => {
     const html = renderHtml({ title: 'About Us', description: 'Hi', url: 'https://natakaholidays.co.ke/about' })
-    expect(html).toMatch(/og:image" content="https:\/\/[^"]+\/og-default\.jpg"/)
+    expect(html).toMatch(/og:image" content="https:\/\/[^"]+\/og-share\.jpg"/)
     expect(html).toContain('og:url" content="https://natakaholidays.co.ke/about"')
     expect(html).toContain('og:image:width')
   })

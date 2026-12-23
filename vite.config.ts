@@ -8,7 +8,7 @@ import path from 'path'
  * twitter:image tags to absolute URLs at build time.
  *
  * Social scrapers (Facebook, WhatsApp, LinkedIn, X) require absolute
- * URLs for preview images — a relative path like "/og-default.jpg" is
+ * URLs for preview images — a relative path like "/og-share.jpg" is
  * commonly ignored outright, which shows up as a preview with no image.
  * index.html is a static file with no templating, so this does the
  * substitution during the build.

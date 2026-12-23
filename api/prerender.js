@@ -30,7 +30,7 @@ const SITE_URL = process.env.SITE_URL || 'https://natakaholidays.co.ke'
 const SITE_NAME = 'Nataka Holidays'
 const DEFAULT_DESCRIPTION =
   'Premium villas, apartments and beach houses along the Kenyan Coast, from Diani to Lamu.'
-// Always available regardless of Supabase/photo state — public/og-default.jpg
+// Always available regardless of Supabase/photo state — public/og-share.jpg
 // ships with the app itself, unlike property/experience photos which live
 // in Storage and may not exist yet for a newly-created, still-unphotographed
 // listing. Every renderHtml() call falls back to this so og:image is never
@@ -38,7 +38,7 @@ const DEFAULT_DESCRIPTION =
 // unreachable, an item wasn't found, or a real published item had no
 // photos uploaded yet — all of which are normal, expected states, not
 // edge cases rare enough to leave unhandled.
-const DEFAULT_IMAGE = `${SITE_URL}/og-default.jpg`
+const DEFAULT_IMAGE = `${SITE_URL}/og-share.jpg`
 
 function escapeHtml(str) {
   return String(str)
@@ -105,10 +105,11 @@ export default async function handler(req, res) {
   // for long if a title/photo changes.
   res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600')
 
-  const supabaseUrl = process.env.VITE_SUPABASE_URL
-  const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY
+  const supabaseUrl = process.env.PUBLIC_SUPABASE_URL || process.env.VITE_SUPABASE_URL
+  const supabaseAnonKey = process.env.PUBLIC_SUPABASE_KEY || process.env.VITE_SUPABASE_ANON_KEY
 
   if (!supabaseUrl || !supabaseAnonKey || !slug) {
+    console.warn('[prerender] Generic preview: Supabase URL/key or slug missing')
     res.status(200).send(renderHtml({ title: SITE_NAME, description: DEFAULT_DESCRIPTION, url }))
     return
   }
@@ -117,19 +118,20 @@ export default async function handler(req, res) {
     const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
     if (type === 'experience') {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('experiences')
-        .select('title, description, experience_images ( storage_path )')
+        .select('title, description, experience_images ( storage_path, sort_order )')
         .eq('slug', slug)
         .eq('is_published', true)
         .single()
 
       if (!data) {
+        console.warn('[prerender] Generic preview: experience', slug, error?.message ?? 'not found')
         res.status(200).send(renderHtml({ title: SITE_NAME, description: DEFAULT_DESCRIPTION, url }))
         return
       }
 
-      const imagePath = data.experience_images?.[0]?.storage_path
+      const imagePath = [...(data.experience_images ?? [])].sort((a, b) => a.sort_order - b.sort_order)[0]?.storage_path
       const image = imagePath
         ? supabase.storage.from('experience-images').getPublicUrl(imagePath).data.publicUrl
         : undefined
@@ -146,7 +148,7 @@ export default async function handler(req, res) {
     }
 
     // type === 'property' (default)
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('properties')
       .select('title, description, property_images ( storage_path, is_primary )')
       .eq('slug', slug)
@@ -154,6 +156,7 @@ export default async function handler(req, res) {
       .single()
 
     if (!data) {
+      console.warn('[prerender] Generic preview: stay', slug, error?.message ?? 'not found')
       res.status(200).send(renderHtml({ title: SITE_NAME, description: DEFAULT_DESCRIPTION, url }))
       return
     }
