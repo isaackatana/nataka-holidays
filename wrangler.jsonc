@@ -39,7 +39,7 @@
     "PUBLIC_SUPABASE_KEY": "sb_publishable_KlhXxgbbYIpy6z0XyLIxUw_ClfLTi5y",
     "PUBLIC_SUPABASE_URL": "https://erdumaxycofkterceefk.supabase.co",
     "SITE_URL": "https://natakaholidays.co.ke",
-     "VITE_SUPABASE_URL": "https://erdumaxycofkterceefk.supabase.co",
-     "VITE_SUPABASE_ANON_KEY": "sb_publishable_KlhXxgbbYIpy6z0XyLIxUw_ClfLTi5y"
+    "VITE_SUPABASE_URL": "https://erdumaxycofkterceefk.supabase.co",
+    "VITE_SUPABASE_ANON_KEY": "sb_publishable_KlhXxgbbYIpy6z0XyLIxUw_ClfLTi5y"
   }
 }
