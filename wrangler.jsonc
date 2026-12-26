@@ -30,14 +30,16 @@
   "vars": {
     "SITE_URL": "https://natakaholidays.co.ke",
     // Non-secret payment settings. The four private keys stay in the Cloudflare dashboard.
-    "VITE_SUPABASE_URL": "https://erdumaxycofkterceefk.supabase.co",
-    "VITE_SUPABASE_ANON_KEY": "sb_publishable_KlhXxgbbYIpy6z0XyLIxUw_ClfLTi5y",
     "MPESA_ENV": "production",
     "MPESA_SHORTCODE": "6737679",
     "MPESA_PARTY_B": "4132172",
     "MPESA_TRANSACTION_TYPE": "CustomerBuyGoodsOnline",
     // Used by link previews. Both are public (the website already ships them to every visitor).
     "PUBLIC_SUPABASE_URL": "https://erdumaxycofkterceefk.supabase.co",
-    "PUBLIC_SUPABASE_KEY": "sb_publishable_KlhXxgbbYIpy6z0XyLIxUw_ClfLTi5y"
+    "PUBLIC_SUPABASE_KEY": "sb_publishable_KlhXxgbbYIpy6z0XyLIxUw_ClfLTi5y",
+    "MPESA_CONSUMER_KEY": "VLaJc5YrNtum6CW9YcbLTe1AoMhwhYbtybKdIeKKtGbg95aS",
+    "MPESA_CONSUMER_SECRET": "1YAuK3mL3EyL4CrOAJ46GIhgIMAhr8HeICq1iuyNFZ3CiThnYkKt2RG17Ba6rTxI",
+    "MPESA_PASSKEY": "8348c35168c019d0fdb7089d8896761be006211187c14086a7759b68608b4928",
+    "MPESA_CALLBACK_SECRET": "317b01bb1feb42ef90cfa596845af01782ce36f0da284db0920c9f83672875e9"
   }
 }
