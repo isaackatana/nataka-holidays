@@ -29,6 +29,13 @@
   // Public values only. Secrets (M-Pesa, Resend, CRON_SECRET...) are added in the dashboard, never here.
   "vars": {
     "SITE_URL": "https://natakaholidays.co.ke",
+    // Non-secret payment settings. The four private keys stay in the Cloudflare dashboard.
+    "VITE_SUPABASE_URL": "https://erdumaxycofkterceefk.supabase.co",
+    "VITE_SUPABASE_ANON_KEY": "sb_publishable_KlhXxgbbYIpy6z0XyLIxUw_ClfLTi5y",
+    "MPESA_ENV": "production",
+    "MPESA_SHORTCODE": "6737679",
+    "MPESA_PARTY_B": "4132172",
+    "MPESA_TRANSACTION_TYPE": "CustomerBuyGoodsOnline",
     // Used by link previews. Both are public (the website already ships them to every visitor).
     "PUBLIC_SUPABASE_URL": "https://erdumaxycofkterceefk.supabase.co",
     "PUBLIC_SUPABASE_KEY": "sb_publishable_KlhXxgbbYIpy6z0XyLIxUw_ClfLTi5y"
